@@ -4,6 +4,8 @@
 - [x] Establish project structure
 - [x] Add initial wallpapers
 - [x] Add a Cubic customization recipe
+- [x] Add Baltity Settings prototype
+- [x] Add GitHub release updater for Baltity components
 - [ ] Generate the first ISO
 - [ ] Test live boot and installation in VirtualBox
 
@@ -11,7 +13,7 @@
 - [ ] Finalize the Baltity Kernel logo
 - [ ] Create matching Cinnamon theme and icon assets
 - [ ] Add branded login and boot artwork
-- [ ] Add a polished welcome/about screen
+- [ ] Refine Settings UI and add more appearance controls
 
 ## Phase 3 — Hardware testing
 - [ ] Test on more than one PC configuration
@@ -23,5 +25,6 @@
 - [ ] Publish checksums and release notes
 - [ ] Document USB creation with Rufus
 
-The project currently customizes Linux Mint; it does not maintain a separate
-Linux kernel.
+The project customizes Linux Mint; it does not maintain a separate Linux
+kernel. Baltity's updater handles Baltity packages only. Linux Mint OS updates
+remain managed by Update Manager.

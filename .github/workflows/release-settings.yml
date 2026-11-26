@@ -1,0 +1,29 @@
+name: Build Baltity Settings release package
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Debian package
+        run: |
+          set -e
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p package/DEBIAN package/usr/bin package/usr/share/baltity-settings package/usr/share/applications
+          sed "s/^Version: .*/Version: ${VERSION}/" packaging/DEBIAN/control > package/DEBIAN/control
+          install -m 0755 packaging/usr/bin/baltity-settings package/usr/bin/baltity-settings
+          install -m 0644 settings/baltity-settings.py package/usr/share/baltity-settings/baltity-settings.py
+          install -m 0644 settings/baltity-settings.desktop package/usr/share/applications/baltity-settings.desktop
+          dpkg-deb --build package "baltity-settings.deb"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" baltity-settings.deb --title "Baltity Kernel ${GITHUB_REF_NAME}" --generate-notes

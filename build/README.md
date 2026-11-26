@@ -1,22 +1,21 @@
 # Build Baltity Kernel with Cubic
 
-This first build recipe creates a **customized Linux Mint Cinnamon ISO**. It does
-not replace or modify the Linux kernel. The ISO is based on the official Linux
-Mint image and adds Baltity wallpapers and a small set of desktop utilities.
+This creates a customized Linux Mint Cinnamon ISO. It does not replace or
+modify the Linux kernel.
 
 ## Requirements
 
-- A Linux Mint Cinnamon ISO (use the same release as the Cubic host where possible)
-- Cubic installed on a Linux Mint/Ubuntu-based build machine
+- Official Linux Mint Cinnamon ISO (64-bit PC)
+- Cubic on a Linux Mint/Ubuntu-based build machine
 - Internet access during customization
-- At least 25 GB free disk space recommended for the project and temporary files
+- At least 25 GB free disk space recommended
 
 ## Build
 
-1. Verify the downloaded Linux Mint ISO and keep an untouched copy.
-2. Open Cubic and create a project directory named `Baltity-Kernel`.
-3. Select the official Linux Mint ISO as the project base.
-4. When Cubic opens its chroot terminal, run:
+1. Keep an untouched copy of the official Linux Mint ISO.
+2. Open Cubic and create a project named `Baltity-Kernel`.
+3. Select the Mint ISO.
+4. In Cubic's chroot terminal, run:
 
    ```bash
    apt-get update
@@ -25,26 +24,30 @@ Mint image and adds Baltity wallpapers and a small set of desktop utilities.
    bash /tmp/baltity-setup.sh
    ```
 
-5. Return to Cubic and complete the remaining screens using its defaults unless
-   you know you need a different boot configuration.
-6. Generate the ISO and give it a clear name such as
-   `baltity-kernel-0.1-cinnamon-amd64.iso`.
+5. Finish Cubic and generate `baltity-kernel-0.1-cinnamon-amd64.iso`.
 
-## Test before installing
+## Test
 
-- Boot the ISO in VirtualBox first.
-- Check the desktop, wallpaper, Wi-Fi, sound, graphics, and included apps.
-- Test the installer in a virtual machine before using it on a physical PC.
-- Use Rufus to write the finished ISO to a USB drive. Writing the image erases
-  the selected USB drive.
+Boot the ISO in VirtualBox before installing it on hardware. Check desktop,
+network, sound, graphics and the installer. Writing the ISO with Rufus erases
+the selected USB drive.
 
-## Important notes
+## Baltity Settings and updater
 
-- This recipe targets Linux Mint Cinnamon on amd64 PCs. It is not Chromebook
-  firmware support and does not guarantee compatibility with Chromebook hardware.
-- The script changes the default Cinnamon wallpaper through system dconf
-  settings and installs packages in the ISO image.
-- Keep the original Linux Mint ISO and test each build. Do not install an
-  untested image on your main computer.
-- This is an early prototype. The first release is not a separate distribution
-  and does not contain a custom kernel.
+The ISO includes a Baltity Settings app with Overview, Appearance, Updates
+and About pages. The updater checks GitHub Releases for a newer
+`baltity-settings.deb` package. It only installs after the user presses the
+button and approves the PolicyKit password prompt.
+
+To publish an updater release, push a version tag such as `v0.1.1`. The
+GitHub Actions workflow builds and attaches the Debian package. Until the
+first tagged release exists, the updater will report that no release is
+available.
+
+This updates Baltity's own settings app, not the Linux Mint base system.
+Use Linux Mint Update Manager for OS and security updates.
+
+## Notes
+
+This recipe targets Linux Mint Cinnamon on amd64 PCs. It does not guarantee
+Chromebook compatibility.
