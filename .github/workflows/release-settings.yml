@@ -22,7 +22,14 @@ jobs:
           install -m 0755 packaging/usr/bin/baltity-settings package/usr/bin/baltity-settings
           install -m 0644 settings/baltity-settings.py package/usr/share/baltity-settings/baltity-settings.py
           install -m 0644 settings/baltity-settings.desktop package/usr/share/applications/baltity-settings.desktop
-          dpkg-deb --build package "baltity-settings.deb"
+          cat > package/DEBIAN/postinst <<POSTINST
+          #!/bin/sh
+          set -e
+          printf 'NAME="Baltity Kernel"\\nVERSION="${VERSION}"\\n' > /etc/baltity-release
+          exit 0
+          POSTINST
+          chmod 0755 package/DEBIAN/postinst
+          dpkg-deb --build --root-owner-group package baltity-settings.deb
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

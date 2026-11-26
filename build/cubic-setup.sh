@@ -40,6 +40,13 @@ cat > /etc/dconf/db/local.d/00-baltity <<'EOF'
 picture-uri='file:///usr/share/backgrounds/baltity/baltity-kernel.png'
 picture-uri-dark='file:///usr/share/backgrounds/baltity/baltity-kernel.png'
 picture-options='zoom'
+
+[org/cinnamon/desktop/interface]
+gtk-theme='Mint-Y-Dark-Green'
+icon-theme='Mint-Y'
+
+[org/cinnamon/theme]
+name='Mint-Y-Dark-Green'
 EOF
 dconf update
 
@@ -55,5 +62,5 @@ echo "Project: https://github.com/Heyhello358/Baltity-Kernel"
 EOF
 chmod 0755 /usr/local/bin/baltity-about
 
-echo "[Baltity] Settings app, wallpapers and desktop utilities installed."
+echo "[Baltity] Settings app, wallpapers and green desktop theme installed."
 echo "[Baltity] Finish Cubic, generate the ISO, then test it in VirtualBox."
