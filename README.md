@@ -1,28 +1,36 @@
 # Baltity Kernel
 
-**A Linux Mint-themed desktop experience.**
+**A custom Linux Mint Cinnamon desktop experience.**
 
-Baltity Kernel is an experimental project exploring a custom Linux Mint setup with its own visual identity, wallpapers, icons, and desktop styling.
+Baltity Kernel is an experimental remix of Linux Mint Cinnamon with its own
+wallpapers, visual identity, and a curated set of desktop utilities.
 
-> This is a desktop customization project, not a Linux kernel or a standalone Linux distribution.
+> Baltity Kernel currently uses the Linux Mint kernel and base system. It is a
+> customized desktop ISO, not a separately developed Linux kernel.
 
-## Goals
-- Create original Baltity Kernel wallpapers.
-- Design a recognizable logo and icon set.
-- Build a consistent theme for Linux Mint Cinnamon.
-- Document how to reproduce the setup.
-- Explore safe setup automation later.
+## Current build
+
+The first build recipe is available in [build/README.md](build/README.md).
+It uses [Cubic](https://github.com/PJ-Singh-001/Cubic) to customize an official
+Linux Mint ISO.
+
+Included in the prototype:
+- Baltity Kernel wallpapers
+- A Baltity Kernel release marker and about command
+- Fastfetch, htop, GParted, Timeshift, and VLC
 
 ## Repository
 - `branding/` — logo and identity guidelines
 - `wallpapers/` — desktop backgrounds
-- `docs/` — setup notes and roadmap
+- `build/` — Cubic build instructions and setup script
+- `docs/` — project roadmap
 
-## Wallpaper exports
-Recommended master size: **3840 × 2160 (16:9)**. Also export 2560 × 1440 and 1920 × 1080 when practical. Use PNG for lossless artwork or high-quality JPEG for photographic backgrounds.
+## Build status
 
-## Status
-Early concept / experimentation. No installer or custom ISO is available yet.
+<badge>Prototype 0.1 — build recipe ready</badge>
+
+No ISO has been generated or tested yet. Build it with Cubic, test it in a
+virtual machine, and only then write it to a USB drive with Rufus.
 
 ## Target desktop
-Linux Mint Cinnamon.
+Linux Mint Cinnamon (64-bit PC).

@@ -1,20 +1,27 @@
-# Roadmap
+# Baltity Kernel roadmap
 
-## Phase 1 — Visual identity
-- [ ] Finalize the Baltity Kernel logo.
-- [ ] Create the first 4K wallpaper.
-- [ ] Export 2K and Full HD variants.
-- [ ] Choose desktop accent colors and typography.
+## Phase 1 — First working ISO
+- [x] Establish project structure
+- [x] Add initial wallpapers
+- [x] Add a Cubic customization recipe
+- [ ] Generate the first ISO
+- [ ] Test live boot and installation in VirtualBox
 
-## Phase 2 — Linux Mint desktop setup
-- [ ] Document the target Linux Mint Cinnamon version.
-- [ ] Create a reproducible theme and icon setup guide.
-- [ ] Test wallpaper, panel, and desktop layout.
+## Phase 2 — Visual identity
+- [ ] Finalize the Baltity Kernel logo
+- [ ] Create matching Cinnamon theme and icon assets
+- [ ] Add branded login and boot artwork
+- [ ] Add a polished welcome/about screen
 
-## Phase 3 — Optional packaging
-- [ ] Explore a setup script for applying the theme.
-- [ ] Add checks and a safe restore-to-default option.
-- [ ] Test on a clean Linux Mint virtual machine.
+## Phase 3 — Hardware testing
+- [ ] Test on more than one PC configuration
+- [ ] Document known hardware limitations
+- [ ] Investigate Chromebook compatibility separately
 
-## Scope
-The first milestone is a custom Linux Mint desktop experience, not a new kernel, installer, or independent distribution. Any system-changing scripts must explain what they change and provide a safe undo path.
+## Phase 4 — Releases
+- [ ] Publish a versioned ISO after testing
+- [ ] Publish checksums and release notes
+- [ ] Document USB creation with Rufus
+
+The project currently customizes Linux Mint; it does not maintain a separate
+Linux kernel.
