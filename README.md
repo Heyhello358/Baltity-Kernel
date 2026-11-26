@@ -13,11 +13,11 @@ wallpapers, a green-accented settings app, and a curated set of desktop tools.
 - Baltity desktop wallpapers
 - Baltity Settings app: Overview, Appearance, Updates and About
 - GitHub release checker and user-confirmed updater for Baltity components
-- Fastfetch, htop, GParted, Timeshift and VLC
+- Optional utilities: Fastfetch, htop, GParted, Timeshift and VLC
 
 ## Build
 
-Follow [build/README.md](build/README.md) to create the ISO with Cubic.
+Follow [build/README.md](build/README.md) to create and test the ISO with Cubic.
 
 ## Updates
 
@@ -28,8 +28,8 @@ updater's Debian package.
 
 ## Status
 
-Prototype 0.1 — build recipe ready; ISO still needs to be generated and tested.
-Target: Linux Mint Cinnamon, 64-bit PCs.
+Prototype 0.1 — build recipe prepared; the ISO still needs to be generated and
+boot-tested. Target: Linux Mint Cinnamon, 64-bit amd64 PCs.
 
 ## Repository
 
